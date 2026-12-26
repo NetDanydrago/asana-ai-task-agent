@@ -1,0 +1,48 @@
+@page "/organization"
+@inject AutomationService Automation
+
+<PageTitle>Automatización</PageTitle>
+
+<section class="page-header">
+    <div>
+        <span class="eyebrow">Enfoque 1</span>
+        <h1>Automatización determinista</h1>
+        <p>Una regla fija: mostrar tareas abiertas que no tienen responsable.</p>
+    </div>
+    <button @onclick="LoadAsync" disabled="@_loading">
+        @(_loading ? "Consultando..." : "Consultar sin asignar")
+    </button>
+</section>
+
+@if (!string.IsNullOrWhiteSpace(_error))
+{
+    <div class="alert error">@_error</div>
+}
+
+<section class="panel">
+    <div class="rule">
+        <span class="tag">Regla</span>
+        <code>!completed && assignee == null</code>
+    </div>
+
+    @if (_tasks.Count == 0 && !_loading)
+    {
+        <div class="empty-state">Pulsa “Consultar sin asignar” o confirma que no hay resultados.</div>
+    }
+    else
+    {
+        <div class="task-list">
+            @foreach (var task in _tasks)
+            {
+                <article class="task">
+                    <div>
+                        <strong>@task.Name</strong>
+                        <span>@task.ProjectName · @task.Assignee · @task.DueOn?.ToString("dd/MM/yyyy")</span>
+                    </div>
+                    <span class="tag warning">Sin asignar</span>
+                </article>
+            }
+        </div>
+    }
+</section>
+

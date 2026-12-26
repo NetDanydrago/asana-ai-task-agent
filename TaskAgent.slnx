@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/TaskAgent.Client/TaskAgent.Client.csproj" />
+    <Project Path="src/TaskAgent.Application/TaskAgent.Application.csproj" />
+    <Project Path="src/TaskAgent.Asana/TaskAgent.Asana.csproj" />
+    <Project Path="src/TaskAgent.Contracts/TaskAgent.Contracts.csproj" />
+  </Folder>
+</Solution>
